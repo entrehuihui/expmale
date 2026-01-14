@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package proto;
+option go_package = "test/service/myrpc/proto";
+
+import "google/api/annotations.proto";
+
+service EmailsService {
+  // 发送邮件
+  rpc EmailsPost(EmailsPostReq) returns (EmailsPostResp) {
+    option (google.api.http) = {
+      post : "/23782/emails"
+      body : "*"
+    };
+  };
+  //  邮件记录
+  rpc EmailsGet(EmailsGetReq) returns (EmailsGetResp) {
+    option (google.api.http) = {
+      get : "/23782/emails"
+    };
+  };
+  //  邮件记录统计
+  rpc EmailsCountGet(EmailsCountGetReq) returns (EmailsCountGetResp) {
+    option (google.api.http) = {
+      get : "/23782/emails/count"
+    };
+  };
+}
+
+message EmailsCountGetReq {}
+message EmailsCountGetResp {
+  // 错误码
+  int32 code = 1;
+  // 错误信息
+  string message = 2;
+  Countinfo data = 3;
+}
+message Countinfo {
+  // 全部
+  int32 all = 1;
+  // 成功
+  int32 success = 2;
+  // 失败
+  int32 fail = 3;
+  // 发送中
+  int32 ing = 4;
+}
+
+// EmailsGetReq 权限记录请求
+message EmailsGetReq {
+  // 获取量
+  int32 limit = 1;
+  // 偏移量
+  int32 offset = 2;
+  // 模糊检索
+  string fuzzy = 3;
+  // 状态 1发送中 2 发送成功 3发送失败
+  int32 status = 4;
+}
+// EmailsGetResp 权限记录返回
+message EmailsGetResp {
+  // 错误码
+  int32 code = 1;
+  // 错误信息
+  string message = 2;
+  // 用户信息
+  repeated Emails data = 3;
+  // 总数量
+  int64 count = 4;
+}
+// Emails .记录
+message Emails {
+  // ID
+  int32 ID = 1;
+  // 应用名称
+  string appname = 2;
+  // 注册时间
+  int64 createtime = 3;
+  // 结果 1发送中 2发送成功 3发送失败
+  int32 status = 4;
+  // 邮件名
+  string title = 5;
+  // 邮件内容
+  string Data = 6;
+  // 接收人邮件
+  string Receive = 7;
+}
+
+message EmailsPostReq {
+  // 应用密钥
+  string secretkey = 1;
+  // 邮件名
+  string title = 2;
+  // 邮件内容
+  string data = 3;
+  // 邮件接收人
+  string receive = 4;
+}
+
+message EmailsPostResp {
+  // 错误码
+  int32 code = 1;
+  // 错误信息
+  string message = 2;
+}

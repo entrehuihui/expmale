@@ -1,0 +1,10 @@
+# 忽略的文件和目录
+# 例如：
+# *.log
+# temp/
+config.toml
+docker-compose.yml
+.env
+go.mod
+go.sum
+vendor/

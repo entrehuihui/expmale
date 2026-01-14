@@ -1,0 +1,301 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "emailsService.proto",
+    "version": "version not set"
+  },
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/23782/emails": {
+      "get": {
+        "summary": "邮件记录",
+        "operationId": "EmailsService_EmailsGet",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protoEmailsGetResp"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "description": "获取量.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "offset",
+            "description": "偏移量.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "fuzzy",
+            "description": "模糊检索.",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "status",
+            "description": "状态 1发送中 2 发送成功 3发送失败.",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          }
+        ],
+        "tags": [
+          "EmailsService"
+        ]
+      },
+      "post": {
+        "summary": "发送邮件",
+        "operationId": "EmailsService_EmailsPost",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protoEmailsPostResp"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/protoEmailsPostReq"
+            }
+          }
+        ],
+        "tags": [
+          "EmailsService"
+        ]
+      }
+    },
+    "/23782/emails/count": {
+      "get": {
+        "summary": "邮件记录统计",
+        "operationId": "EmailsService_EmailsCountGet",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/protoEmailsCountGetResp"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/runtimeError"
+            }
+          }
+        },
+        "tags": [
+          "EmailsService"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "protoCountinfo": {
+      "type": "object",
+      "properties": {
+        "all": {
+          "type": "integer",
+          "format": "int32",
+          "title": "全部"
+        },
+        "success": {
+          "type": "integer",
+          "format": "int32",
+          "title": "成功"
+        },
+        "fail": {
+          "type": "integer",
+          "format": "int32",
+          "title": "失败"
+        },
+        "ing": {
+          "type": "integer",
+          "format": "int32",
+          "title": "发送中"
+        }
+      }
+    },
+    "protoEmails": {
+      "type": "object",
+      "properties": {
+        "ID": {
+          "type": "integer",
+          "format": "int32",
+          "title": "ID"
+        },
+        "appname": {
+          "type": "string",
+          "title": "应用名称"
+        },
+        "createtime": {
+          "type": "string",
+          "format": "int64",
+          "title": "注册时间"
+        },
+        "status": {
+          "type": "integer",
+          "format": "int32",
+          "title": "结果 1发送中 2发送成功 3发送失败"
+        },
+        "title": {
+          "type": "string",
+          "title": "邮件名"
+        },
+        "Data": {
+          "type": "string",
+          "title": "邮件内容"
+        },
+        "Receive": {
+          "type": "string",
+          "title": "接收人邮件"
+        }
+      },
+      "title": "Emails .记录"
+    },
+    "protoEmailsCountGetResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32",
+          "title": "错误码"
+        },
+        "message": {
+          "type": "string",
+          "title": "错误信息"
+        },
+        "data": {
+          "$ref": "#/definitions/protoCountinfo"
+        }
+      }
+    },
+    "protoEmailsGetResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32",
+          "title": "错误码"
+        },
+        "message": {
+          "type": "string",
+          "title": "错误信息"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protoEmails"
+          },
+          "title": "用户信息"
+        },
+        "count": {
+          "type": "string",
+          "format": "int64",
+          "title": "总数量"
+        }
+      },
+      "title": "EmailsGetResp 权限记录返回"
+    },
+    "protoEmailsPostReq": {
+      "type": "object",
+      "properties": {
+        "secretkey": {
+          "type": "string",
+          "title": "应用密钥"
+        },
+        "title": {
+          "type": "string",
+          "title": "邮件名"
+        },
+        "data": {
+          "type": "string",
+          "title": "邮件内容"
+        },
+        "receive": {
+          "type": "string",
+          "title": "邮件接收人"
+        }
+      }
+    },
+    "protoEmailsPostResp": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32",
+          "title": "错误码"
+        },
+        "message": {
+          "type": "string",
+          "title": "错误信息"
+        }
+      }
+    },
+    "protobufAny": {
+      "type": "object",
+      "properties": {
+        "type_url": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string",
+          "format": "byte"
+        }
+      }
+    },
+    "runtimeError": {
+      "type": "object",
+      "properties": {
+        "error": {
+          "type": "string"
+        },
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/protobufAny"
+          }
+        }
+      }
+    }
+  }
+}
